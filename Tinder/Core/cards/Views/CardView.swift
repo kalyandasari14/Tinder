@@ -48,6 +48,23 @@ struct CardView: View {
         }
     }
 
+private extension CardView{
+    
+    func center(){
+        xOffset = 0
+        degrees = 0
+    }
+    
+    func rightSwipe(){
+        xOffset = 500
+        degrees = 12
+    }
+    
+    func leftSwipe(){
+        xOffset = -500
+        degrees = -12
+    }
+}
 
 
 private extension CardView{
@@ -59,8 +76,14 @@ private extension CardView{
         let width = value.translation.width
         
         if abs(width) <= abs(SizeConstants.screenCutoff){
-            xOffset = 0
-            degrees = 0
+           center()
+            return
+        }
+        
+        if width >= SizeConstants.screenCutoff{
+            rightSwipe()
+        }else{
+            leftSwipe()
         }
     }
 }

@@ -29,5 +29,5 @@ struct CardImageIndicatorView: View {
 }
 
 #Preview {
-    CardImageIndicatorView(currentImageIndex: 2, imagIndex: 5)
+    CardImageIndicatorView(currentImageIndex: 2, imagIndex: 2)
 }
